@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main</title>
+</head>
+<body>
+    <h1>Welcome</h1>
+    {% if hashed_password %}
+        <p>Username: {{ username }}</p>
+        <p>Hashed Password: {{ hashed_password }}</p>
+    {% endif %}
+    <a href="/logout"><button type="button">Logout</button></a>
+    <form action="/predict" method="POST">
+        <label for="Clump">Clump:</label>
+        <input type="number" name="Clump" id="Clump"><br>
+        <label for="UnifSize">UnifSize:</label>
+        <input type="number" name="UnifSize" id="UnifSize"><br>
+        <label for="UnifShape">UnifShape:</label>
+        <input type="number" name="UnifShape" id="UnifShape"><br>
+        <label for="MargAdh">MargAdh:</label>
+        <input type="number" name="MargAdh" id="MargAdh"><br>
+        <label for="SingEpiSize">SingEpiSize:</label>
+        <input type="number" name="SingEpiSize" id="SingEpiSize"><br>
+        <label for="BareNuc">BareNuc:</label>
+        <input type="number" name="BareNuc" id="BareNuc"><br>
+        <label for="BlandChrom">BlandChrom:</label>
+        <input type="number" name="BlandChrom" id="BlandChrom"><br>
+        <label for="NormNucl">NormNucl:</label>
+        <input type="number" name="NormNucl" id="NormNucl"><br>
+        <label for="Mit">Mit:</label>
+        <input type="number" name="Mit" id="Mit"><br>
+        <button type="submit">Predict</button>
+    </form>
+    {% if result %}
+        <h2>Prediction: {{ result }}</h2>
+    {% endif %}
+</body>
+</html> 
